@@ -4,6 +4,17 @@ import path from "path";
 
 const DB_PATH = path.join(process.cwd(), "data", "db.json");
 
+interface Share {
+  code: string;
+  imageUrl: string;
+  prompt: string;
+  createdAt: string;
+}
+
+interface Database {
+  shares: Share[];
+}
+
 export async function POST(request: Request) {
   try {
     const { code, imageUrl, prompt } = await request.json();
@@ -13,19 +24,24 @@ export async function POST(request: Request) {
     }
 
     // Read existing data
-    let db = { shares: [] };
+    let db: Database = { shares: [] };
     try {
       const data = await fs.readFile(DB_PATH, "utf-8");
-      db = JSON.parse(data);
+      db = JSON.parse(data) as Database;
     } catch (e) {
       // Use default if file doesn't exist
     }
 
     // Check if code already exists
-    if (db.shares.some((s: any) => s.code === code)) {
-       // Code exists, but we'll allow overwriting for this demo or just ignore
+    if (db.shares.some((s) => s.code === code)) {
+       // Code exists, we skip to avoid duplicates
     } else {
-      db.shares.push({ code, imageUrl, prompt, createdAt: new Date().toISOString() });
+      db.shares.push({ 
+        code, 
+        imageUrl, 
+        prompt: prompt || "Vision", 
+        createdAt: new Date().toISOString() 
+      });
       await fs.writeFile(DB_PATH, JSON.stringify(db, null, 2));
     }
 
@@ -44,8 +60,8 @@ export async function GET(request: Request) {
 
   try {
     const data = await fs.readFile(DB_PATH, "utf-8");
-    const db = JSON.parse(data);
-    const share = db.shares.find((s: any) => s.code === code);
+    const db = JSON.parse(data) as Database;
+    const share = db.shares.find((s) => s.code === code);
 
     if (!share) return NextResponse.json({ error: "Not found" }, { status: 404 });
 

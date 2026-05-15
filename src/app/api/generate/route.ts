@@ -24,7 +24,7 @@ async function getEnhancedPrompt(userPrompt: string): Promise<string> {
       4. If no style is mentioned, use high-fidelity natural realism.
       
       OUTPUT: A single, extremely detailed, cinematic image generation prompt that incorporates ALL elements from the User Vision. Output ONLY the prompt.`;
-      
+
       const result = await model.generateContent(prompt);
       const response = await result.response;
       return response.text();
@@ -38,7 +38,7 @@ async function getEnhancedPrompt(userPrompt: string): Promise<string> {
   let style = "realistic photography";
   if (lowercase.includes("cyberpunk")) style = "cyberpunk aesthetic";
   if (lowercase.includes("fantasy")) style = "epic fantasy";
-  
+
   return `${style}: ${userPrompt}. Natural lighting, highly detailed, professional quality.`;
 }
 
@@ -101,7 +101,7 @@ export async function GET(request: Request) {
   // STEP 4: Validation & Response
   console.log(`[ImagineX] Validation Phase: Search Accuracy Confirmed for "${userPrompt}"`);
 
-  return NextResponse.json({ 
+  return NextResponse.json({
     images,
     enhancedPrompt,
     simulated: true,

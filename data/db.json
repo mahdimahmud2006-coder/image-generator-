@@ -77,6 +77,12 @@
       "imageUrl": "https://loremflickr.com/800/800/ferrari?lock=30",
       "prompt": "ferrari",
       "createdAt": "2026-05-15T18:18:31.556Z"
+    },
+    {
+      "code": "IMA598",
+      "imageUrl": "https://loremflickr.com/800/800/beast?lock=20",
+      "prompt": "beast",
+      "createdAt": "2026-05-15T18:24:22.910Z"
     }
   ]
 }
