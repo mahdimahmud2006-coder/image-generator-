@@ -1,0 +1,34 @@
+{
+  "shares": [
+    {
+      "code": "VEM229",
+      "imageUrl": "https://images.unsplash.com/photo-1502082553248-f6c246999a21?auto=format&fit=crop&q=80&w=800",
+      "prompt": "giraffe",
+      "createdAt": "2026-05-15T17:36:31.672Z"
+    },
+    {
+      "code": "UDZ276",
+      "imageUrl": "https://images.unsplash.com/photo-1578326457399-3b34dbbf23b8?auto=format&fit=crop&q=80&w=800",
+      "prompt": "giraffe",
+      "createdAt": "2026-05-15T17:36:32.861Z"
+    },
+    {
+      "code": "ADV139",
+      "imageUrl": "https://images.unsplash.com/photo-1547721064-da6cfb341d50?auto=format&fit=crop&q=80&w=800",
+      "prompt": "giraffe",
+      "createdAt": "2026-05-15T17:36:46.059Z"
+    },
+    {
+      "code": "PAL427",
+      "imageUrl": "https://images.unsplash.com/photo-1547721064-da6cfb341d50?auto=format&fit=crop&q=80&w=800",
+      "prompt": "giraffe",
+      "createdAt": "2026-05-15T17:36:47.113Z"
+    },
+    {
+      "code": "PYA066",
+      "imageUrl": "https://images.unsplash.com/photo-1547721064-da6cfb341d50?auto=format&fit=crop&q=80&w=800",
+      "prompt": "giraffe",
+      "createdAt": "2026-05-15T17:36:47.339Z"
+    }
+  ]
+}
