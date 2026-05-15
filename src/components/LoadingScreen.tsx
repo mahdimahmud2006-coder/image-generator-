@@ -16,8 +16,17 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
   const [progress, setProgress] = useState(0);
   const [textIndex, setTextIndex] = useState(0);
   const [countdown, setCountdown] = useState(5);
+  const [particles, setParticles] = useState<{x: string, y: string, delay: number}[]>([]);
 
   useEffect(() => {
+    // Generate particles only on the client to avoid hydration mismatch
+    const p = [...Array(20)].map(() => ({
+      x: `${Math.random() * 100}%`,
+      y: `${Math.random() * 100}%`,
+      delay: Math.random() * 2
+    }));
+    setParticles(p);
+
     const timer = setInterval(() => {
       setProgress((oldProgress) => {
         if (oldProgress >= 100) {
@@ -112,22 +121,18 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
 
       {/* Particle Effects */}
       <div className="absolute inset-0 pointer-events-none">
-        {[...Array(20)].map((_, i) => (
+        {particles.map((p, i) => (
           <motion.div
             key={i}
-            initial={{
-              x: Math.random() * 100 + "%",
-              y: Math.random() * 100 + "%",
-              opacity: 0,
+            initial={{ x: p.x, y: p.y, opacity: 0 }}
+            animate={{ 
+              y: [p.y, `${parseFloat(p.y) - 10}%`],
+              opacity: [0, 0.4, 0] 
             }}
-            animate={{
-              y: [null, "-20%"],
-              opacity: [0, 0.5, 0],
-            }}
-            transition={{
-              duration: Math.random() * 3 + 2,
-              repeat: Infinity,
-              ease: "linear",
+            transition={{ 
+              duration: 3, 
+              repeat: Infinity, 
+              delay: p.delay 
             }}
             className="absolute w-1 h-1 bg-cyan-400 rounded-full"
           />

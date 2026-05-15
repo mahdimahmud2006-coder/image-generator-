@@ -29,6 +29,54 @@
       "imageUrl": "https://images.unsplash.com/photo-1547721064-da6cfb341d50?auto=format&fit=crop&q=80&w=800",
       "prompt": "giraffe",
       "createdAt": "2026-05-15T17:36:47.339Z"
+    },
+    {
+      "code": "EMC692",
+      "imageUrl": "https://loremflickr.com/800/800/ferrari?lock=30",
+      "prompt": "ferrari",
+      "createdAt": "2026-05-15T18:18:21.513Z"
+    },
+    {
+      "code": "HKK424",
+      "imageUrl": "https://loremflickr.com/800/800/ferrari?lock=30",
+      "prompt": "ferrari",
+      "createdAt": "2026-05-15T18:18:22.313Z"
+    },
+    {
+      "code": "BNL837",
+      "imageUrl": "https://loremflickr.com/800/800/ferrari?lock=30",
+      "prompt": "ferrari",
+      "createdAt": "2026-05-15T18:18:23.089Z"
+    },
+    {
+      "code": "AYI261",
+      "imageUrl": "https://loremflickr.com/800/800/ferrari?lock=20",
+      "prompt": "ferrari",
+      "createdAt": "2026-05-15T18:18:26.446Z"
+    },
+    {
+      "code": "PMY098",
+      "imageUrl": "https://loremflickr.com/800/800/ferrari?lock=10",
+      "prompt": "ferrari",
+      "createdAt": "2026-05-15T18:18:27.577Z"
+    },
+    {
+      "code": "HCF803",
+      "imageUrl": "https://loremflickr.com/800/800/ferrari?lock=50",
+      "prompt": "ferrari",
+      "createdAt": "2026-05-15T18:18:29.164Z"
+    },
+    {
+      "code": "JKB889",
+      "imageUrl": "https://loremflickr.com/800/800/ferrari?lock=40",
+      "prompt": "ferrari",
+      "createdAt": "2026-05-15T18:18:29.718Z"
+    },
+    {
+      "code": "QTN111",
+      "imageUrl": "https://loremflickr.com/800/800/ferrari?lock=30",
+      "prompt": "ferrari",
+      "createdAt": "2026-05-15T18:18:31.556Z"
     }
   ]
 }

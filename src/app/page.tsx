@@ -1,32 +1,21 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useRef } from "react";
+import { motion } from "framer-motion";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Sparkles, ArrowRight } from "lucide-react";
-import LoadingScreen from "@/components/LoadingScreen";
+import { Sparkles } from "lucide-react";
 
 export default function Home() {
   const [prompt, setPrompt] = useState("");
-  const [isGenerating, setIsGenerating] = useState(false);
   const router = useRouter();
 
   const handleGenerate = () => {
     if (!prompt.trim()) return;
-    setIsGenerating(true);
-  };
-
-  const onLoadingComplete = () => {
-    // Navigate to results page with prompt as query param
     router.push(`/results?prompt=${encodeURIComponent(prompt)}`);
   };
 
   return (
     <main className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
-      <AnimatePresence>
-        {isGenerating && <LoadingScreen onComplete={onLoadingComplete} />}
-      </AnimatePresence>
-
       {/* Cinematic Background */}
       <div className="particles-overlay" />
       <div className="cinematic-vignette" />
